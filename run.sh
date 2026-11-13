@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-## Run a Docker container with the ASE'26 Lily artifact image.
+## Run a Docker container with the Rosa sshole PoC image.
 ## The name of the Docker image is specified by the IMAGE file.
 ## The version of the Docker image is specified by the VERSION file.
 
