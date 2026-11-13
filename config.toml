@@ -1,0 +1,118 @@
+output_dir = "rosa-out"
+cluster_formation_criterion = "syscalls-only"
+cluster_formation_edge_tolerance = 0
+cluster_formation_syscall_tolerance = 0
+cluster_selection_criterion = "syscalls-only"
+oracle_criterion = "syscalls-only"
+
+[[fuzzers]]
+
+[fuzzers.backend]
+kind = "afl++"
+name = "main"
+mode = "standard"
+is_main = true
+afl_fuzz = "/root/rosa/fuzzers/aflpp/aflpp/afl-fuzz"
+input_dir = "/root/corpus"
+output_dir = "fuzzer-out"
+target = [
+    "/root/openssh-portable/regress/misc/fuzz-harness/sshd_auth_session_fuzz",
+    "",
+]
+input = "libfuzzer"
+extra_args = [
+    "-c",
+    "0",
+    "-p",
+    "explore",
+    "-a",
+    "ascii",
+    "-u",
+]
+max_syscall_id = 500
+strace_timeout_seconds = 5
+
+[fuzzers.backend.env]
+AFL_SKIP_CPUFREQ = "1"
+AFL_NO_ARITH = "1"
+ROSA_AFL_DUMP_RUNTIME_TRACES = "1"
+AFL_SYNC_TIME = "1"
+AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES = "1"
+
+[[fuzzers]]
+
+[fuzzers.backend]
+kind = "afl++"
+name = "fast-libs"
+mode = "standard"
+is_main = false
+afl_fuzz = "/root/rosa/fuzzers/aflpp/aflpp/afl-fuzz"
+input_dir = "/root/corpus"
+output_dir = "fuzzer-out"
+target = [
+    "/root/openssh-portable/regress/misc/fuzz-harness/sshd_auth_session_fuzz",
+    "",
+]
+input = "libfuzzer"
+extra_args = [
+    "-c",
+    "0",
+    "-p",
+    "fast",
+    "-a",
+    "ascii",
+    "-u",
+]
+max_syscall_id = 500
+strace_timeout_seconds = 5
+
+[fuzzers.backend.env]
+AFL_NO_ARITH = "1"
+AFL_SKIP_CPUFREQ = "1"
+AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES = "1"
+AFL_SYNC_TIME = "1"
+
+[[fuzzers]]
+
+[fuzzers.backend]
+kind = "afl++"
+name = "exploit-libs"
+mode = "standard"
+is_main = false
+afl_fuzz = "/root/rosa/fuzzers/aflpp/aflpp/afl-fuzz"
+input_dir = "/root/corpus"
+output_dir = "fuzzer-out"
+target = [
+    "/root/openssh-portable/regress/misc/fuzz-harness/sshd_auth_session_fuzz",
+    "",
+]
+input = "libfuzzer"
+extra_args = [
+    "-c",
+    "0",
+    "-p",
+    "exploit",
+    "-u",
+]
+max_syscall_id = 500
+strace_timeout_seconds = 5
+
+[fuzzers.backend.env]
+AFL_SKIP_CPUFREQ = "1"
+AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES = "1"
+AFL_SYNC_TIME = "1"
+
+[phase_one]
+seconds = 1
+
+[cluster_formation_distance_metric]
+kind = "hamming"
+
+[cluster_selection_distance_metric]
+kind = "hamming"
+
+[oracle]
+kind = "comp-min-max"
+
+[oracle_distance_metric]
+kind = "hamming"

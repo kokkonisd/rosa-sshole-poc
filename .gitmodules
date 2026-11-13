@@ -1,0 +1,6 @@
+[submodule "openssh-portable"]
+	path = openssh-portable
+	url = https://github.com/openssh/openssh-portable
+[submodule "rosa"]
+	path = rosa
+	url = https://github.com/binsec/rosa
