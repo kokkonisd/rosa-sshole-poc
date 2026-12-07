@@ -103,7 +103,7 @@ AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES = "1"
 AFL_SYNC_TIME = "1"
 
 [phase_one]
-seconds = 1
+seconds = 3
 
 [cluster_formation_distance_metric]
 kind = "hamming"
