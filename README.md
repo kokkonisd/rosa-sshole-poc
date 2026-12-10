@@ -3,37 +3,49 @@
 A proof-of-concept for detecting the [\*sshole vulnerability](https://sshhole.com/) using
 [Rosa](https://github.com/binsec/rosa).
 
-## Building and running the PoC
+## Installing and running the PoC
 
 Dependencies:
 
 - Docker (either by [Docker Desktop](https://docs.docker.com/desktop/) or
   [Docker Engine](https://docs.docker.com/engine/))
 
+### Installing from Docker Hub
+
 You can use the pre-built image from
 [Docker Hub](https://hub.docker.com/repository/docker/plumtrie/rosa-sshole-poc/general):
 
 ```
-$ docker pull plumtrie/rosa-sshole-poc:latest
+docker pull plumtrie/rosa-sshole-poc:latest
 ```
+
+You can then run a container with the image:
+
+```
+docker run -ti --rm plumtrie/rosa-sshole-poc:latest
+```
+
+### Building the image locally
 
 If you want to build the Docker image locally, run the following from the **host machine** after
 cloning this repository:
 
 ```
-$ ./build.sh
+./build.sh
 ```
 
 To run a Docker container for the PoC, run the following from the **host machine**:
 
 ```
-$ ./run.sh
+./run.sh
 ```
+
+### Running Rosa
 
 **Inside the Docker container**, run the following to detect the vulnerability using Rosa:
 
 ```
-$ rosa
+rosa
 ```
 
 You should see Rosa's status screen pop up, and Rosa should start fuzzing a vulnerable version of
@@ -48,7 +60,7 @@ To fully remove the PoC, run the following from the **host machine** (after havi
 containers):
 
 ```
-$ docker rmi rosa-sshole-poc:"$(cat VERSION)"
+docker rmi {plumtrie/,}rosa-sshole-poc:{"$(cat VERSION)",latest}
 ```
 
 ## Overview of the repository
