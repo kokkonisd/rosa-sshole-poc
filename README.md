@@ -10,8 +10,15 @@ Dependencies:
 - Docker (either by [Docker Desktop](https://docs.docker.com/desktop/) or
   [Docker Engine](https://docs.docker.com/engine/))
 
-To build the Docker image of the PoC, run the following from the **host machine** after cloning this
-repository:
+You can use the pre-built image from
+[Docker Hub](https://hub.docker.com/repository/docker/plumtrie/rosa-sshole-poc/general):
+
+```
+$ docker pull plumtrie/rosa-sshole-poc:latest
+```
+
+If you want to build the Docker image locally, run the following from the **host machine** after
+cloning this repository:
 
 ```
 $ ./build.sh
