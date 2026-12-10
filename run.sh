@@ -7,8 +7,4 @@
 
 set -e
 
-docker run -ti --rm \
-    --name lily-ase26-artifact \
-    --publish 4000:4000 \
-    --tmpfs /root/scratch:size=16g \
-    "$(cat IMAGE):$(cat VERSION)"
+docker run -ti --rm "$(cat IMAGE):$(cat VERSION)"
