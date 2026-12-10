@@ -3,6 +3,8 @@
 A proof-of-concept for detecting the [\*sshole vulnerability](https://sshhole.com/) using
 [Rosa](https://github.com/binsec/rosa).
 
+Read the write-up: <https://kokkonisd.github.io/2026/12/10/rosa-sshole-poc>
+
 ## Installing and running the PoC
 
 Dependencies:
